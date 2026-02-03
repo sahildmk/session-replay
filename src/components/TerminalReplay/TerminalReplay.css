@@ -1,0 +1,237 @@
+/* ========================================
+   Terminal Replay Component Styles
+   ======================================== */
+
+/* CSS Variables for theming */
+.terminal-replay {
+  --terminal-bg: #1e1e1e;
+  --terminal-fg: #d4d4d4;
+  --terminal-header-bg: #323232;
+  --terminal-border: #3c3c3c;
+  --terminal-cursor: #aeafad;
+  --control-bg: #2d2d2d;
+  --control-hover: #3e3e3e;
+  --progress-bg: #3c3c3c;
+  --progress-fill: #0e639c;
+  --font-mono: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas',
+               'source-code-pro', monospace;
+}
+
+/* Main Container */
+.terminal-replay {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  font-family: var(--font-mono);
+  max-width: 100%;
+  background: var(--terminal-bg);
+}
+
+/* Terminal Header (macOS style) */
+.terminal-header {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--terminal-header-bg);
+  border-bottom: 1px solid var(--terminal-border);
+}
+
+.terminal-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.terminal-button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.terminal-button.close {
+  background: #ff5f56;
+}
+
+.terminal-button.minimize {
+  background: #ffbd2e;
+}
+
+.terminal-button.maximize {
+  background: #27c93f;
+}
+
+.terminal-title {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  color: #999;
+  margin-right: 48px; /* Offset for buttons */
+}
+
+/* Terminal Display Wrapper */
+.terminal-display-wrapper {
+  position: relative;
+}
+
+/* Terminal Display Area */
+.terminal-display {
+  background: var(--terminal-bg);
+  color: var(--terminal-fg);
+  padding: 16px;
+  min-height: calc(var(--terminal-rows, 24) * 1.4em);
+  max-height: calc(var(--terminal-rows, 24) * 1.4em + 32px);
+  overflow: auto;
+  position: relative;
+}
+
+.terminal-content {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Cursor */
+.terminal-cursor {
+  color: var(--terminal-cursor);
+  animation: none;
+}
+
+.terminal-cursor.blinking {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Loading Overlay */
+.terminal-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(30, 30, 30, 0.9);
+  color: var(--terminal-fg);
+  font-size: 14px;
+}
+
+/* Error State */
+.terminal-error {
+  background: var(--terminal-bg);
+  color: #e74c3c;
+  padding: 24px;
+  text-align: center;
+}
+
+/* Controls */
+.terminal-controls {
+  background: var(--control-bg);
+  padding: 12px 16px;
+  border-top: 1px solid var(--terminal-border);
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.control-button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 4px;
+  background: var(--terminal-header-bg);
+  color: var(--terminal-fg);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.control-button:hover {
+  background: var(--control-hover);
+}
+
+.control-button:focus {
+  outline: 2px solid var(--progress-fill);
+  outline-offset: 2px;
+}
+
+/* Progress Bar */
+.progress-bar-container {
+  flex: 1;
+  height: 6px;
+  background: var(--progress-bg);
+  border-radius: 3px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--progress-fill);
+  border-radius: 3px;
+  transition: width 0.1s linear;
+}
+
+.progress-bar-container:hover .progress-bar-fill {
+  background: #1177bb;
+}
+
+/* Time Display */
+.time-display {
+  font-size: 12px;
+  color: #999;
+  min-width: 80px;
+  text-align: center;
+}
+
+/* Speed Selector */
+.speed-selector {
+  padding: 4px 8px;
+  border: 1px solid var(--terminal-border);
+  border-radius: 4px;
+  background: var(--terminal-header-bg);
+  color: var(--terminal-fg);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.speed-selector:hover {
+  background: var(--control-hover);
+}
+
+.speed-selector:focus {
+  outline: 2px solid var(--progress-fill);
+  outline-offset: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .terminal-content {
+    font-size: 12px;
+  }
+
+  .controls-row {
+    flex-wrap: wrap;
+  }
+
+  .progress-bar-container {
+    order: 10;
+    width: 100%;
+    margin-top: 8px;
+  }
+}
